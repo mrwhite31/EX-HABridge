@@ -51,7 +51,7 @@ class CommandInputText(EXCSEntity, TextEntity):
         self._attr_name = "Serial Command"
         self._attr_unique_id = f"{client.entry_id}_serial_command"
         self._attr_mode = TextMode.TEXT
-        self._attr_native_min = 1
+        self._attr_native_min = 0  # The initial value is empty
         self._attr_native_max = 255
         self._attr_native_value = ""
         self._last_response: str = ""
