@@ -23,6 +23,7 @@ from .excs_exceptions import (
 from .roster_manager import EXCSRosterManager
 from .routes_manager import EXCSRoutesManager
 from .sensors_manager import EXCSSensorsManager
+from .signals_manager import EXCSSignalsManager
 from .turnouts_manager import EXCSTurnoutsManager
 
 if TYPE_CHECKING:
@@ -63,6 +64,7 @@ class EXCSConfigClient(EXCSBaseClient):
         self.routes_manager = EXCSRoutesManager(self)
         self.turnouts_manager = EXCSTurnoutsManager(self)
         self.sensors_manager = EXCSSensorsManager(self)
+        self.signals_manager = EXCSSignalsManager(self)
         self.initial_tracks_state: bool = False
 
     @property
@@ -85,6 +87,11 @@ class EXCSConfigClient(EXCSBaseClient):
         """Return the list of DCC sensors."""
         return self.sensors_manager.sensors
 
+    @property
+    def signals(self) -> dict[int, str]:
+        """Return the signals as {id: aspect}."""
+        return self.signals_manager.signals
+
     @classmethod
     def parse_version(cls, version_str: str) -> tuple[int, ...]:
         """Parse a version string into a tuple of integers."""
@@ -105,6 +112,10 @@ class EXCSConfigClient(EXCSBaseClient):
     async def get_sensors(self) -> None:
         """Request the list of DCC sensors from the EX-CommandStation."""
         await self.sensors_manager.get_sensors()
+
+    async def get_signals(self) -> None:
+        """Request the signals from the EX-CommandStation."""
+        await self.signals_manager.get_signals()
 
     async def _create_initial_tracks_state_handler(self) -> None:
         """Create a one-time signal handler for the initial tracks state."""

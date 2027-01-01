@@ -17,6 +17,9 @@ HEARTBEAT_INTERVAL: Final = 60.0
 HEARTBEAT_TIMEOUT: Final = 150.0
 MAX_BACKOFF_TIME: Final = 60.0
 
+# Signal changes are not broadcast by the EX-CommandStation
+SIGNALS_POLL_INTERVAL: Final = 2.0
+
 # Minimum supported version of the EX-CommandStation
 MIN_SUPPORTED_VERSION: Final[tuple[int, ...]] = (5, 4, 0)
 

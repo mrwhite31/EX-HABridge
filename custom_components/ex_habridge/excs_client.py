@@ -46,6 +46,11 @@ class EXCSClient(EXCSConfigClient):
             await self.get_sensors()
         except EXCSError:
             LOGGER.warning("DCC sensor discovery skipped")
+        # Discover signals — non-fatal, there is no response without EXRAIL
+        try:
+            await self.get_signals()
+        except (EXCSError, TimeoutError):
+            LOGGER.debug("Signal discovery skipped")
 
     async def async_shutdown(self) -> None:
         """Shutdown the EX-CommandStation client."""

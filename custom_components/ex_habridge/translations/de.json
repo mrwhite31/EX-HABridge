@@ -1,0 +1,13 @@
+{
+    "entity": {
+        "select": {
+            "signal": {
+                "state": {
+                    "red": "Rot",
+                    "amber": "Gelb",
+                    "green": "Grün"
+                }
+            }
+        }
+    }
+}

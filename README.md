@@ -34,6 +34,7 @@ To install the EX-HABridge integration using [HACS](https://hacs.xyz/), follow t
 - [x] Loco speed and direction control
 - [x] Multi-locomotive support
 - [x] Turnout control
+- [x] Signal control (EXRAIL signals: red, amber, green)
 - [x] Routes/automations control
 - [ ] Turntable control
 

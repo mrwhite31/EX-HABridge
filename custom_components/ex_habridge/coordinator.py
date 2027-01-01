@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from homeassistant.core import callback
@@ -13,6 +14,7 @@ from .const import (
     SIGNAL_CONNECTED,
     SIGNAL_DATA_PUSHED,
     SIGNAL_DISCONNECTED,
+    SIGNALS_POLL_INTERVAL,
 )
 from .excs_exceptions import EXCSError
 from .roster import EXCSRosterEntry
@@ -105,3 +107,27 @@ class LocoUpdateCoordinator(DataUpdateCoordinator[EXCSRosterEntry]):
 
         except EXCSError as err:
             LOGGER.error("Error parsing throttle response: %s", err)
+
+
+class SignalsUpdateCoordinator(DataUpdateCoordinator[dict[int, str]]):
+    """Class to poll the aspects of all signals with a single request."""
+
+    def __init__(self, hass: HomeAssistant, client: EXCSClient) -> None:
+        """Initialize the signals update coordinator."""
+        super().__init__(
+            hass,
+            logger=LOGGER,
+            name=f"{DOMAIN}_signals",
+            update_interval=timedelta(seconds=SIGNALS_POLL_INTERVAL),
+            always_update=False,  # Only write states when an aspect changed
+        )
+        self._client = client
+        self.data = client.signals
+
+    async def _async_update_data(self) -> dict[int, str]:
+        """Request the current aspects."""
+        try:
+            return await self._client.signals_manager.get_signals()
+        except (EXCSError, TimeoutError) as err:
+            msg = f"Error requesting signals: {err!r}"
+            raise UpdateFailed(msg) from err
